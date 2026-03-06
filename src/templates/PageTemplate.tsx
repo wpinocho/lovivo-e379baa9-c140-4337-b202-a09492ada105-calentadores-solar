@@ -35,6 +35,9 @@ export const PageTemplate = ({
     'centered': 'max-w-4xl mx-auto px-4 sm:px-6 lg:px-8'
   }
 
+  // Only add vertical padding for non-full-width layouts
+  const verticalPadding = layout === 'full-width' ? '' : 'py-6'
+
   const renderContent = () => {
     if (layout === 'sidebar-left') {
       return (
@@ -78,17 +81,17 @@ export const PageTemplate = ({
   return (
     <div className={cn("min-h-screen bg-background", className)}>
       {header && (
-        <header className="sticky top-0 z-40 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 border-b">
+        <header className="sticky top-0 z-40">
           {header}
         </header>
       )}
       
-      <div className="flex-1 py-6">
+      <div className={`flex-1 ${verticalPadding}`}>
         {renderContent()}
       </div>
 
       {footer && (
-        <footer className="border-t bg-muted/30">
+        <footer>
           {footer}
         </footer>
       )}
